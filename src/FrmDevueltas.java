@@ -3,12 +3,18 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class FrmDevueltas extends JFrame {
+    JComboBox cmbDenominacion;
+     int[] denominaciones = { 100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50 };
+     int[] existencias=new int[denominaciones.length];
+     JTextField txtDevolver;
+
     // metodo constructor
     public FrmDevueltas() {
         setSize(500, 400);
@@ -20,11 +26,10 @@ public class FrmDevueltas extends JFrame {
         lblDenominacion.setBounds(20, 40, 100, 35);
         add(lblDenominacion);
 
-        JComboBox cmbDenominacion = new JComboBox();
+        cmbDenominacion = new JComboBox();
         cmbDenominacion.setBounds(120, 40, 100, 30);
         add(cmbDenominacion);
 
-        int[] denominaciones = { 100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50 };
         for (int denominacion : denominaciones) {
             cmbDenominacion.addItem(denominacion);
         }
@@ -33,7 +38,7 @@ public class FrmDevueltas extends JFrame {
         btnDevolver.setBounds(20, 80, 200, 35);
         add(btnDevolver);
 
-        JTextField txtDevolver = new JTextField();
+        txtDevolver = new JTextField();
         txtDevolver.setBounds(240, 85, 100, 25);
         add(txtDevolver);
 
@@ -41,9 +46,9 @@ public class FrmDevueltas extends JFrame {
         lblDevolver.setBounds(20, 130, 300, 35);
         add(lblDevolver);
 
-        JTextField txtDevuelta = new JTextField();
-        txtDevuelta.setBounds(180, 130, 100, 25);
-        add(txtDevuelta);
+        JTextField txtCalcular = new JTextField();
+        txtCalcular.setBounds(180, 130, 100, 25);
+        add(txtCalcular);
 
         JButton btnCalcular = new JButton("Calcular");
         btnCalcular.setBounds(300, 130, 90, 35);
@@ -57,5 +62,37 @@ public class FrmDevueltas extends JFrame {
         String[] encabezados = {"Cantidad", "Presentacion", "Denominacion"};
         DefaultTableModel dtm = new DefaultTableModel(null, encabezados);
         tblDevuelta.setModel(dtm);
+
+        //eventos
+        btnDevolver.addActionListener(e ->{ 
+            actualizarDevolver();
+        });
+
+        btnCalcular.addActionListener(e ->{ 
+            calcularDevuelta();
+        });  
+        
+        cmbDenominacion.addActionListener(e ->{ 
+            consultarDevolver();
+        });
     }
-}
+
+    private void consultarDevolver() {
+        if(cmbDenominacion.getSelectedIndex() >=0){ 
+        //JOptionPane.showMessageDialog(null, denominaciones [cmbDenominacion.getSelectedIndex()]);
+        txtDevolver.setText(String.valueOf(existencias[cmbDenominacion.getSelectedIndex()]));
+    }   
+    }     
+    private void actualizarDevolver() {
+       //JOptionPane.showMessageDialog(null, "Hizo clic en ACTUALIZAR DEVOLVER");
+       if(cmbDenominacion.getSelectedIndex() >=0){ 
+        existencias[cmbDenominacion.getSelectedIndex()] = Integer.parseInt(txtDevolver.getText());
+    }   
+    }
+
+    private void calcularDevuelta() {
+       JOptionPane.showMessageDialog(null, "Hizo clic en ACTUALIZAR DEVUELTA");
+    }
+
+}    
+
