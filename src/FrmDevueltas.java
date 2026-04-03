@@ -1,6 +1,3 @@
-import javax.swing.AbstractButton;
-import javax.swing.ButtonModel;
-import javax.swing.DefaultButtonModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -13,7 +10,7 @@ import javax.swing.table.DefaultTableModel;
 
 
 public class FrmDevueltas extends JFrame {
-    JComboBox cmbDenominacion;
+    JComboBox<Integer> cmbDenominacion;
     int[] denominaciones = { 100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50 };
     int[] existencias = new int[denominaciones.length];
     JTextField txtDevolver;
@@ -32,7 +29,7 @@ public class FrmDevueltas extends JFrame {
         lblDenominacion.setBounds(20, 40, 100, 35);
         add(lblDenominacion);
 
-        cmbDenominacion = new JComboBox();
+        cmbDenominacion = new JComboBox<>();
         cmbDenominacion.setBounds(120, 40, 100, 30);
         add(cmbDenominacion);
 
@@ -105,8 +102,7 @@ public class FrmDevueltas extends JFrame {
         for (int i = 0; i < denominaciones.length; i++){
             if(devuelta >= denominaciones[i]){;
                  int cantidadNecesaria = (int)(devuelta/denominaciones[i]);
-                 /*if(existencias[i] >= cantidadNecesaria) {cantidadesCalcular[i] = cantidadNecesaria;}
-                 else  {cantidadesCalcular[i] = existencias[i];} */
+                
                  cantidadesCalcular[i] = existencias[i] >= cantidadNecesaria? cantidadNecesaria : existencias[i];
                  devuelta -= cantidadesCalcular[i] * denominaciones[i];
                  existencias[i] -= cantidadesCalcular[i];
